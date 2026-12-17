@@ -1,0 +1,93 @@
+.player {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--zone-field);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+
+.toggle:hover {
+  background-color: var(--rail);
+}
+
+.seek {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.seek:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.seek::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(to right, var(--zone-field) var(--progress, 0%), var(--line) var(--progress, 0%));
+}
+
+.seek::-moz-range-track {
+  height: 6px;
+  background: linear-gradient(to right, var(--zone-field) var(--progress, 0%), var(--line) var(--progress, 0%));
+}
+
+.seek::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--ink);
+  -webkit-appearance: none;
+}
+
+.seek::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--ink);
+}
+
+.time {
+  flex: none;
+  min-width: 9ch;
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.author {
+  color: var(--ink-secondary);
+  font-size: 0.8125rem;
+}
+
+.fallback {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--mineral);
+  color: var(--ink);
+}

@@ -1,0 +1,220 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--zone-field);
+  color: #ffffff;
+}
+
+img,
+picture,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--zone-field) var(--paper);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: var(--paper);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--zone-field);
+    border: 3px solid var(--paper);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--ink);
+  }
+}
+
+.skip-link {
+  position: fixed;
+  inset-inline-start: var(--space-4);
+  top: calc(-1 * var(--space-8));
+  z-index: 1200;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--zone-field);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: top var(--motion-fast) var(--motion-ease);
+}
+
+.skip-link:focus-visible {
+  top: var(--space-4);
+  outline-color: #ffffff;
+  outline-offset: -4px;
+}
+
+.theme-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+
+.app-error-surface {
+  display: grid;
+  place-content: center;
+  gap: var(--space-4);
+  min-height: 100svh;
+  padding: var(--space-6);
+  text-align: center;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.app-error-surface h1 {
+  margin: 0;
+  font-family: var(--font-display);
+}
+
+.app-error-surface button {
+  justify-self: center;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-6);
+  border: none;
+  background-color: var(--zone-field);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-5);
+}
+
+.skeleton-card {
+  aspect-ratio: 1;
+  background: linear-gradient(100deg, var(--mineral) 40%, var(--paper-raised) 50%, var(--mineral) 60%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.2s linear infinite;
+}
+
+@keyframes skeleton-shimmer {
+  from { background-position: 180% 0; }
+  to { background-position: -80% 0; }
+}
+
+.state-surface {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-6) 0;
+}
+
+.state-surface h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.state-surface p {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--ink-secondary);
+}
+
+.state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.state-surface button {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-5);
+  border: 0;
+  background-color: var(--zone-field);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+
+.state-surface button:hover {
+  background-color: var(--rail);
+}
+
+@media (max-width: 63.9375rem) {
+  html {
+    scroll-padding-top: 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

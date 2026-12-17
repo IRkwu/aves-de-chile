@@ -1,0 +1,131 @@
+:root {
+  color-scheme: light dark;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: Barlow, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --rail-width: 20.625rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  --motion-fast: 140ms;
+  --motion-base: 220ms;
+  --motion-slow: 420ms;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --zone-field: #7b3f2b;
+  --zone-rail-light: #1d1a1c;
+  --zone-page-light: #f1ebe4;
+  --zone-rail-ink: #f5e8dd;
+  --zone-rail-dark: #141213;
+  --zone-page-dark: #2a2527;
+
+  --zone-color-norte-grande: #b5451d;
+  --zone-color-norte-chico: #876400;
+  --zone-color-centro: #2c6e3f;
+  --zone-color-sur: #0f5f55;
+  --zone-color-austral: #1f5f8b;
+}
+
+:root[data-zone="norte-grande"] {
+  --zone-field: #b5451d;
+  --zone-rail-light: #2a1009;
+  --zone-page-light: #f9eadb;
+  --zone-rail-ink: #ffe9d8;
+  --zone-rail-dark: #1b0a05;
+  --zone-page-dark: #2f170e;
+}
+
+:root[data-zone="norte-chico"] {
+  --zone-field: #876400;
+  --zone-rail-light: #2a1f03;
+  --zone-page-light: #f7eecb;
+  --zone-rail-ink: #fff2c7;
+  --zone-rail-dark: #1a1302;
+  --zone-page-dark: #2c2208;
+}
+
+:root[data-zone="centro"] {
+  --zone-field: #2c6e3f;
+  --zone-rail-light: #0e2615;
+  --zone-page-light: #e6f1dd;
+  --zone-rail-ink: #dff3d3;
+  --zone-rail-dark: #09190e;
+  --zone-page-dark: #142e1c;
+}
+
+:root[data-zone="sur"] {
+  --zone-field: #0f5f55;
+  --zone-rail-light: #06241f;
+  --zone-page-light: #daefe8;
+  --zone-rail-ink: #d0f3e8;
+  --zone-rail-dark: #041714;
+  --zone-page-dark: #0c2c26;
+}
+
+:root[data-zone="austral"] {
+  --zone-field: #1f5f8b;
+  --zone-rail-light: #0a2233;
+  --zone-page-light: #dfedf6;
+  --zone-rail-ink: #d7ecfa;
+  --zone-rail-dark: #061622;
+  --zone-page-dark: #102b3f;
+}
+
+:root[data-mantine-color-scheme="light"] {
+  color-scheme: light;
+  --rail: var(--zone-rail-light);
+  --paper: var(--zone-page-light);
+  --paper-raised: color-mix(in srgb, var(--zone-page-light) 55%, #ffffff);
+  --mineral: color-mix(in srgb, var(--zone-field) 24%, var(--zone-page-light));
+  --ink: var(--zone-rail-light);
+  --ink-secondary: color-mix(in srgb, var(--zone-rail-light) 82%, var(--zone-page-light));
+  --line: color-mix(in srgb, var(--zone-rail-light) 22%, transparent);
+  --line-strong: var(--zone-rail-light);
+  --control-bg: #ffffff;
+  --focus-ring: var(--zone-field);
+  --shadow-overlay: 0 24px 70px -20px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-mantine-color-scheme="dark"] {
+  color-scheme: dark;
+  --rail: var(--zone-rail-dark);
+  --paper: var(--zone-page-dark);
+  --paper-raised: color-mix(in srgb, var(--zone-page-dark) 86%, #ffffff);
+  --mineral: color-mix(in srgb, var(--zone-field) 38%, var(--zone-page-dark));
+  --ink: var(--zone-rail-ink);
+  --ink-secondary: color-mix(in srgb, var(--zone-rail-ink) 82%, var(--zone-page-dark));
+  --line: color-mix(in srgb, var(--zone-rail-ink) 24%, transparent);
+  --line-strong: var(--zone-rail-ink);
+  --control-bg: var(--zone-rail-dark);
+  --focus-ring: var(--zone-rail-ink);
+  --shadow-overlay: 0 30px 80px -24px rgba(0, 0, 0, 0.7);
+}
+
+:root:root[data-mantine-color-scheme] {
+  --mantine-color-body: var(--paper-raised);
+  --mantine-color-text: var(--ink);
+  --mantine-color-dimmed: var(--ink-secondary);
+  --mantine-color-default: var(--control-bg);
+  --mantine-color-default-color: var(--ink);
+  --mantine-color-default-border: var(--line-strong);
+  --mantine-color-default-hover: var(--mineral);
+  --mantine-color-placeholder: var(--ink-secondary);
+  --mantine-primary-color-filled: var(--zone-field);
+  --mantine-primary-color-filled-hover: var(--rail);
+  --mantine-primary-color-light: var(--mineral);
+  --mantine-primary-color-light-hover: var(--mineral);
+  --mantine-primary-color-light-color: var(--ink);
+  --mantine-color-forest-filled: var(--zone-field);
+  --mantine-color-forest-filled-hover: var(--rail);
+  --mantine-color-forest-light: var(--mineral);
+  --mantine-color-forest-light-hover: var(--mineral);
+  --mantine-color-forest-light-color: var(--ink);
+}

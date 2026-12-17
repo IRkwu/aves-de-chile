@@ -1,0 +1,111 @@
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 calc(clamp(1.25rem, 4vw, 3.5rem) * -1) 1.875rem;
+  padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem);
+  background: var(--paper);
+}
+
+.resultsTitle {
+  flex: 1 1 10.625rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.searchInput {
+  flex: 1 1 11.25rem;
+  max-width: 26.25rem;
+}
+
+.sortSelect {
+  flex: none;
+  width: 10.5rem;
+}
+
+.searchInput :global(input),
+.sortSelect :global(select) {
+  border-color: var(--line-strong);
+  background-color: var(--control-bg);
+  color: var(--ink);
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.75rem var(--grid-gap, 1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gridItem {
+  flex: 0 0 auto;
+  width: 12rem;
+  min-width: 0;
+}
+
+.gridItem[data-row-end] {
+  flex-grow: 1;
+}
+
+.loadMore {
+  display: block;
+  min-height: 44px;
+  margin: 2.75rem auto 0;
+  padding: 0.75rem 1.875rem;
+  border: 0;
+  background: var(--zone-field);
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+
+.loadMore:hover {
+  background: var(--rail);
+}
+
+@media (max-width: 63.9375rem) {
+  .toolbar {
+    position: static;
+    margin: 0 0 1.375rem;
+    padding: 0;
+  }
+
+  .searchInput :global(input),
+  .sortSelect :global(select) {
+    height: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .toolbar {
+    position: static;
+    margin: 0 0 1.375rem;
+    padding: 0;
+  }
+
+  .resultsTitle,
+  .searchInput {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .sortSelect {
+    width: 100%;
+  }
+
+  .grid {
+    row-gap: 1.375rem;
+  }
+}

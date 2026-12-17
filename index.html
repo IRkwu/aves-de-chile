@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Explora las aves de Chile por región: especies nativas y endémicas, su hábitat, distribución y datos curiosos."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#1d1a1c" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141213" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aves de Chile" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:title" content="Aves de Chile" />
+    <meta
+      property="og:description"
+      content="Explora las aves de Chile por región: especies nativas y endémicas, su hábitat, distribución y datos curiosos."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Aves de Chile" />
+    <meta
+      name="twitter:description"
+      content="Explora las aves de Chile por región: especies nativas y endémicas, su hábitat, distribución y datos curiosos."
+    />
+    <title>Aves de Chile</title>
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('aves-chilenas-theme');
+          const colorScheme = stored === 'light' || stored === 'dark'
+            ? stored
+            : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.mantineColorScheme = colorScheme;
+        } catch {
+          document.documentElement.dataset.mantineColorScheme = 'light';
+        }
+      })();
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
